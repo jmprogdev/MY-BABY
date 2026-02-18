@@ -27,7 +27,7 @@
             position: fixed;
             top: 20px;
             left: 20px;
-            z-index: 100; /* Keeps it above the text mask */
+            z-index: 100;
             cursor: pointer;
             padding: 10px;
             border-radius: 50%;
@@ -54,41 +54,56 @@
         .word-image {
             width: 100vw;
             height: 100vh;
-            font-family:'Times new roman', Courier, monospace;
-            
-            /* MOBILE DEFAULT */
-            font-size: 3px; 
-            line-height: 1.0;
-            font-weight: 550;
+            display: block;
+
+            /* Typography - Using vw for fluid responsiveness */
+            font-family: 'Times New Roman', serif;
+            font-size: 3px;
+            line-height: 1.0; 
+            font-weight: bold;
             text-align: justify;
             word-break: break-all;
-
+            
+            /* The Image Mask */
             background-image: url("pics/portrait_pic.png");
             
+            /* Responsive Background Handling */
             background-size: contain; 
             background-position: center;
             background-repeat: no-repeat;
-            background-attachment: scroll; 
-
+            
+            /* Clipping Magic */
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
         }
 
-        /* TABLET & DESKTOP */
-        @media (min-width: 768px) {
+        /* Responsive Breakpoints */
+        
+        /* Mobile Portrait */
+        @media (max-width: 480px) {
             .word-image {
-                font-size: 3px;
-                line-height: 1.0;
-                background-attachment: fixed;
+                font-size: 3px; /* Tiny text for high detail on small screens */
+                background-size: cover; /* Fill screen on mobile */
             }
         }
 
-        @media (min-width: 1024px) {
+        /* Tablets */
+        @media (min-width: 481px) and (max-width: 1024px) {
             .word-image {
-                font-size: 3px;
-                line-height: 1.0;
+                font-size: 6px;
+                background-size: contain;
+            }
+        }
+
+        /* Large Desktops / 4K Screens */
+        @media (min-width: 1025px) {
+            .word-image {
+                /* Ensures text doesn't get too giant on huge monitors */
+                font-size: 6px; 
+                max-width: 1200px; /* Optional: keeps the portrait centered and proportional */
+                margin: 0 auto;
             }
         }
     </style>
@@ -105,16 +120,22 @@
 
     <script>
         const container = document.getElementById("textFill");
-        const lyrics = "sa pagkumpas ng 'sa pagkumpas ng iyong kamay aking landas ginagabay nag-iisang tiyak sa isang libong duda silong sa iyak at pagluluksa kung puso ko ay imamapa ikaw ang dulo, gitna't simula nahanap din kita (kay tagal kong naghintay) nahanap din kita (kay tagal kong naghintay) oh, maligaw man at mawala at umikot man sa kawalan sa bawat kailan, sino't saan ikaw lamang ang kasagutan bawat kanan at kaliwa kung timog man o hilaga ang bawat daan ko ay patungo (ay patungo) ay pabalik (ay pabalik) sa'yo kay tagal nang lumulutang walang pupuntahan, walang dahilan parang ulap na, walang dalang ulan kamang walang kumot at unan bihag ako ng pagtataka may saysay ba ang paglalakbay? ngunit nahanap din kita (kay tagal kong naghintay) nahanap kita (kay tagal kong naghintay) oh, maligaw man at mawala At umikot man sa kawalan dahil sa bawat kailan, sino't saan Ikaw lamang ang kasagutan bawat kanan at kaliwa (kay tagal kong naghintay) kung timog man o hilaga (kay tagal kong naghintay) ang bawat bawat daan ko (kay tagal kong naghintay) ay patungo (kay tagal kong naghintay) ay pabalik (ay pabalik) sa'yo (kay tagal kong naghintay) sa iyo (kay tagal kong naghintay) ooh-ooh Kung ang puso ko ay imamapa ikaw ang dulo, ang gitna't simula ikaw, ikaw yong kamay aking landas ginagabay nag-iisang tiyak sa isang libong duda silong sa iyak at pagluluksa Kung puso ko ay imamapa ikaw ang dulo gitna at simula nahanap din kita kay tagal kong naghintay"; 
+        const lyrics = "sa pagkumpas ng iyong kamay aking landas ginagabay nag-iisang tiyak sa isang libong duda silong sa iyak at pagluluksa kung puso ko ay imamapa ikaw ang dulo, gitna't simula nahanap din kita nahanap din kita oh, maligaw man at mawala at umikot man sa kawalan sa bawat kailan, sino't saan ikaw lamang ang kasagutan bawat kanan at kaliwa kung timog man o hilaga ang bawat daan ko ay patungo ay pabalik sa'yo kay tagal nang lumulutang walang pupuntahan, walang dahilan parang ulap na, walang dalang ulan kamang walang kumot at unan bihag ako ng pagtataka may saysay ba ang paglalakbay? ngunit nahanap din kita nahanap kita oh, maligaw man at mawala At umikot man sa kawalan dahil sa bawat kailan, sino't saan Ikaw lamang ang kasagutan bawat kanan at kaliwa kung timog man o hilaga ang bawat bawat daan ko ay patungo ay pabalik sa'yo"; 
         
-        let content = "";
-        const targetLength = 300000; 
-        
-        while (content.length < targetLength) {
-            content += lyrics + " ";
+        function fillText() {
+            let content = "";
+            // Increased target length for massive screens (4K, Ultrawide)
+            const targetLength = 200000; 
+            
+            while (content.length < targetLength) {
+                content += lyrics;
+            }
+            container.textContent = content;
         }
-        
-        container.textContent = content;
+
+        fillText();
+        window.addEventListener('resize', fillText);
     </script>
+
 </body>
 </html>
