@@ -54,7 +54,7 @@
         .word-image {
             width: 100vw;
             height: 100vh;
-            font-family: 'Times New Roman', serif;
+            font-family:'Times new roman', Courier, monospace;
             
             /* MOBILE DEFAULT */
             font-size: 3px; 
@@ -62,8 +62,9 @@
             font-weight: 550;
             text-align: justify;
             word-break: break-all;
-            
+
             background-image: url("pics/portrait_pic.png");
+            
             background-size: contain; 
             background-position: center;
             background-repeat: no-repeat;
@@ -78,7 +79,7 @@
         /* TABLET & DESKTOP */
         @media (min-width: 768px) {
             .word-image {
-                font-size: 6px;
+                font-size: 3px;
                 line-height: 1.0;
                 background-attachment: fixed;
             }
@@ -86,8 +87,8 @@
 
         @media (min-width: 1024px) {
             .word-image {
-                font-size: 6px;
-                line-height: 1.1;
+                font-size: 3px;
+                line-height: 1.0;
             }
         }
     </style>
@@ -104,7 +105,7 @@
 
     <script>
         const container = document.getElementById("textFill");
-        const lyrics = "Sa pagkumpas ng iyong kamay Aking landas ginagabay Nag-iisang tiyak sa isang libong duda Silong sa iyak at pagluluksa Kung puso ko ay imamapa Ikaw ang dulo, gitna't simula Nahanap din kita (Kay tagal kong naghintay) "; 
+        const lyrics = "sa pagkumpas ng 'sa pagkumpas ng iyong kamay aking landas ginagabay nag-iisang tiyak sa isang libong duda silong sa iyak at pagluluksa kung puso ko ay imamapa ikaw ang dulo, gitna't simula nahanap din kita (kay tagal kong naghintay) nahanap din kita (kay tagal kong naghintay) oh, maligaw man at mawala at umikot man sa kawalan sa bawat kailan, sino't saan ikaw lamang ang kasagutan bawat kanan at kaliwa kung timog man o hilaga ang bawat daan ko ay patungo (ay patungo) ay pabalik (ay pabalik) sa'yo kay tagal nang lumulutang walang pupuntahan, walang dahilan parang ulap na, walang dalang ulan kamang walang kumot at unan bihag ako ng pagtataka may saysay ba ang paglalakbay? ngunit nahanap din kita (kay tagal kong naghintay) nahanap kita (kay tagal kong naghintay) oh, maligaw man at mawala At umikot man sa kawalan dahil sa bawat kailan, sino't saan Ikaw lamang ang kasagutan bawat kanan at kaliwa (kay tagal kong naghintay) kung timog man o hilaga (kay tagal kong naghintay) ang bawat bawat daan ko (kay tagal kong naghintay) ay patungo (kay tagal kong naghintay) ay pabalik (ay pabalik) sa'yo (kay tagal kong naghintay) sa iyo (kay tagal kong naghintay) ooh-ooh Kung ang puso ko ay imamapa ikaw ang dulo, ang gitna't simula ikaw, ikaw yong kamay aking landas ginagabay nag-iisang tiyak sa isang libong duda silong sa iyak at pagluluksa Kung puso ko ay imamapa ikaw ang dulo gitna at simula nahanap din kita kay tagal kong naghintay"; 
         
         let content = "";
         const targetLength = 200000; 
